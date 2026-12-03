@@ -22,6 +22,12 @@ if (terminators !== 1 || !LINE.endsWith(".")) {
   throw new Error("Line must be exactly one sentence ending in a period");
 }
 
+// Tight wording, no padding to hide in: a repeated line has to survive
+// being said aloud, so no leading or trailing space and no double spaces.
+if (LINE !== LINE.trim() || LINE.includes("  ")) {
+  throw new Error("Line must be trimmed with single spaces only");
+}
+
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, "entry.txt"), LINE, "utf8");
